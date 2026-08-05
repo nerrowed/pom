@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Struk Pertamina - Printer</title>
+    <style>
+        body {
+            background: #f0f2f5;
+            color: #111;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 11.5px;
+            line-height: 1.5;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .print-btn-container {
+            margin-bottom: 20px;
+        }
+        .btn {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 10px 20px;
+            background: #0054A6;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            transition: background 0.2s;
+        }
+        .btn:hover {
+            background: #004080;
+        }
+        .receipt-paper {
+            background: #ffffff;
+            width: 310px;
+            padding: 24px 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08), 0 0 0 1px rgba(0,0,0,0.05);
+            box-sizing: border-box;
+        }
+        .rcp-logo-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 10px;
+            margin-bottom: 15px;
+        }
+        .rcp-logo-img {
+            height: 32px;
+            width: auto;
+            display: block;
+            object-fit: contain;
+        }
+        .rcp-center {
+            text-align: center;
+            margin-bottom: 5px;
+        }
+        .rcp-spbu-code, .rcp-spbu-name {
+            font-weight: bold;
+            margin-bottom: 1px;
+        }
+        .rcp-address {
+            font-size: 11px;
+            line-height: 1.3;
+        }
+        .rcp-line {
+            border: none;
+            border-top: 1px dashed #111;
+            margin: 6px 0;
+        }
+        .rcp-row-sb {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            margin: 2px 0;
+        }
+        .rcp-details {
+            margin: 2px 0;
+        }
+        .rcp-row {
+            display: flex;
+            align-items: baseline;
+            margin: 2px 0;
+        }
+        .rcp-lbl {
+            flex-shrink: 0;
+            width: 84px;
+            white-space: nowrap;
+        }
+        .rcp-col {
+            flex-shrink: 0;
+            width: 10px;
+            text-align: center;
+        }
+        .rcp-val {
+            flex: 1;
+            text-align: right;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 2px;
+        }
+        .rcp-payment-label {
+            font-size: 11.5px;
+            margin-top: 2px;
+        }
+        .rcp-payment-amount {
+            text-align: right;
+            font-size: 15px;
+            font-weight: bold;
+            margin: 8px 0 2px;
+        }
+        .rcp-footer {
+            text-align: center;
+            font-size: 11px;
+            margin: 3px 0 4px;
+            line-height: 1.4;
+        }
+        .editable {
+            outline: none;
+            border: 1px dashed transparent;
+            border-radius: 2px;
+            cursor: text;
+            transition: background 0.15s;
+            display: inline-block;
+        }
+        .editable:hover {
+            background: rgba(0, 84, 166, 0.05);
+            border-color: rgba(0, 84, 166, 0.2);
+        }
+        .editable:focus {
+            background: #fffde7;
+            border-color: #0054A6;
+        }
+        @media print {
+            body {
+                background: #fff;
+                padding: 0;
+            }
+            .print-btn-container {
+                display: none;
+            }
+            .receipt-paper {
+                box-shadow: none;
+                width: 72mm;
+                max-width: 72mm;
+                padding: 6mm;
+            }
+            .editable {
+                border: none !important;
+                background: transparent !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="print-btn-container">
+        <button class="btn" onclick="window.print()">Cetak Struk (Print)</button>
+    </div>
+    <div class="receipt-paper">
+        <!-- Logo -->
+        <div class="rcp-logo-row">
+            <img src="./logo-pertamina.png" class="rcp-logo-img" alt="PERTAMINA">
+        </div>
+
+        <!-- Station Info -->
+        <div class="rcp-center">
+            <div class="rcp-spbu-code"><span class="editable" contenteditable="true" spellcheck="false">64.731.02</span></div>
+            <div class="rcp-spbu-name"><span class="editable" contenteditable="true" spellcheck="false">SPBU RTA MILONO</span></div>
+            <div class="rcp-address"><span class="editable" contenteditable="true" spellcheck="false" style="display: block; text-align: center; white-space: pre-wrap;">Jl. RTA MILONO PALANGKA RAYA</span></div>
+        </div>
+
+        <div class="rcp-line"></div>
+
+        <!-- Shift & Trans -->
+        <div class="rcp-row-sb">
+            <span>Shift : <span class="editable" contenteditable="true" spellcheck="false">2</span></span>
+            <span>No Trans : <span class="editable" contenteditable="true" spellcheck="false">2315892</span></span>
+        </div>
+
+        <!-- Waktu -->
+        <div class="rcp-row-sb">
+            <span>Waktu : <span class="editable" contenteditable="true" spellcheck="false">24/06/2023</span></span>
+            <span><span class="editable" contenteditable="true" spellcheck="false">12:42:37</span></span>
+        </div>
+
+        <div class="rcp-line"></div>
+
+        <!-- Details -->
+        <div class="rcp-details">
+            <div class="rcp-row">
+                <span class="rcp-lbl">Pulau/Pompa</span>
+                <span class="rcp-col">:</span>
+                <span class="rcp-val"><span class="editable" contenteditable="true" spellcheck="false">2</span></span>
+            </div>
+            <div class="rcp-row">
+                <span class="rcp-lbl">Nama Produk</span>
+                <span class="rcp-col">:</span>
+                <span class="rcp-val"><span class="editable" contenteditable="true" spellcheck="false">PERTALITE</span></span>
+            </div>
+            <div class="rcp-row">
+                <span class="rcp-lbl">Harga/Liter</span>
+                <span class="rcp-col">:</span>
+                <span class="rcp-val">Rp.&nbsp;<span id="ppl" class="editable" contenteditable="true" spellcheck="false">10.000</span></span>
+            </div>
+            <div class="rcp-row">
+                <span class="rcp-lbl">Volume</span>
+                <span class="rcp-col">:</span>
+                <span class="rcp-val">(L)&nbsp;<span id="vol" class="editable" contenteditable="true" spellcheck="false">3.00</span></span>
+            </div>
+            <div class="rcp-row">
+                <span class="rcp-lbl">Total Harga</span>
+                <span class="rcp-col">:</span>
+                <span class="rcp-val">Rp.&nbsp;<span id="total" class="editable" contenteditable="true" spellcheck="false">30.000</span></span>
+            </div>
+            <div class="rcp-row">
+                <span class="rcp-lbl">Operator</span>
+                <span class="rcp-col">:</span>
+                <span class="rcp-val"><span class="editable" contenteditable="true" spellcheck="false">RISA</span></span>
+            </div>
+        </div>
+
+        <div class="rcp-line"></div>
+
+        <!-- Payment -->
+        <div class="rcp-payment-label"><span class="editable" contenteditable="true" spellcheck="false">CASH</span></div>
+        <div class="rcp-payment-amount"><span id="cash" class="editable" contenteditable="true" spellcheck="false">30.000</span></div>
+
+        <div class="rcp-line"></div>
+
+        <!-- Footer -->
+        <div class="rcp-footer">
+            <span class="editable" contenteditable="true" spellcheck="false" style="display: block; text-align: center; white-space: pre-wrap;">TERIMA KASIH SELAMAT JALAN</span>
+        </div>
+    </div>
+
+    <script>
+        const pplEl = document.getElementById('ppl');
+        const volEl = document.getElementById('vol');
+        const totalEl = document.getElementById('total');
+        const cashEl = document.getElementById('cash');
+
+        function parseFormattedNumber(val) {
+            return parseFloat(val.replace(/\./g, '').replace(',', '.')) || 0;
+        }
+
+        function formatIDR(val) {
+            return new Intl.NumberFormat('id-ID', { minimumFractionDigits: 0 }).format(Math.round(val));
+        }
+
+        function formatVol(val) {
+            return val.toFixed(2);
+        }
+
+        function syncCalculation(trigger) {
+            const ppl = parseFormattedNumber(pplEl.innerText);
+            if (ppl <= 0) return;
+
+            if (trigger === 'total') {
+                const total = parseFormattedNumber(totalEl.innerText);
+                const vol = total / ppl;
+                volEl.innerText = formatVol(vol);
+                cashEl.innerText = formatIDR(total);
+            } else if (trigger === 'vol') {
+                const vol = parseFloat(volEl.innerText.replace(',', '.')) || 0;
+                const total = vol * ppl;
+                totalEl.innerText = formatIDR(total);
+                cashEl.innerText = formatIDR(total);
+            } else if (trigger === 'ppl') {
+                const vol = parseFloat(volEl.innerText.replace(',', '.')) || 0;
+                const total = vol * ppl;
+                totalEl.innerText = formatIDR(total);
+                cashEl.innerText = formatIDR(total);
+            } else if (trigger === 'cash') {
+                const cash = parseFormattedNumber(cashEl.innerText);
+                totalEl.innerText = formatIDR(cash);
+                const vol = cash / ppl;
+                volEl.innerText = formatVol(vol);
+            }
+        }
+
+        pplEl.addEventListener('blur', () => {
+            syncCalculation('ppl');
+            pplEl.innerText = formatIDR(parseFormattedNumber(pplEl.innerText));
+        });
+
+        volEl.addEventListener('blur', () => {
+            syncCalculation('vol');
+            volEl.innerText = formatVol(parseFloat(volEl.innerText.replace(',', '.')) || 0);
+        });
+
+        totalEl.addEventListener('blur', () => {
+            syncCalculation('total');
+            totalEl.innerText = formatIDR(parseFormattedNumber(totalEl.innerText));
+        });
+
+        cashEl.addEventListener('blur', () => {
+            syncCalculation('cash');
+            cashEl.innerText = formatIDR(parseFormattedNumber(cashEl.innerText));
+        });
+
+        // Allow pressing Enter to blur the fields
+        document.querySelectorAll('.editable').forEach(el => {
+            el.addEventListener('keydown', e => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    el.blur();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
